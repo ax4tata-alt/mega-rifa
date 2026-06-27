@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo - Rifa</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { padding: 20px; background: #f4f6f9; }
+        .admin-box { max-width: 600px; margin: 30px auto; background: #fff; padding: 25px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #eee; font-size: 0.9rem; }
+        th { background: #f9f9f9; color: #222; }
+        .btn-voltar { display: inline-block; margin-top: 20px; background: #007bff; color: #fff; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <div class="admin-box">
+        <h2>🔒 Lista de Compradores Oficiais</h2>
+        <p style="color: #666; font-size: 0.85rem; margin-bottom: 15px;">Controle geral de cotas reservadas via navegador:</p>
+        
+        <div style="overflow-x: auto;">
+            <table id="tabela-admin-externa">
+                <thead>
+                    <tr>
+                        <th>Cota</th>
+                        <th>Nome</th>
+                        <th>WhatsApp</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Injetado via JS -->
+                </tbody>
+            </table>
+        </div>
+
+        <a href="index.html" class="btn-voltar">⬅️ Voltar para a Rifa</a>
+    </div>
+
+    <script>
+        // Carrega os dados direto do banco local compartilhado
+        window.onload = () => {
+            const senha = prompt("🔒 Digite a senha de administrador para visualizar esta página:");
+            // Puxa a senha configurada no localStorage ou usa a padrão '1234'
+            if (senha !== "1234") {
+                alert("Acesso negado!");
+                window.location.href = "index.html";
+                return;
+            }
+
+            const tbody = document.querySelector('#tabela-admin-externa tbody');
+            const bancoLocal = JSON.parse(localStorage.getItem('banco_rifa_compradores')) || [];
+            bancoLocal.sort((a, b) => a.cota.localeCompare(b.cota));
+
+            if (bancoLocal.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="3" style="text-align:center; color:#777; padding: 15px;">Nenhuma cota reservada.</td></tr>`;
+            } else {
+                bancoLocal.forEach(item => {
+                    tbody.innerHTML += `
+                        <tr>
+                            <td style="font-weight:bold; color:#2A8855;">${item.cota}</td>
+                            <td>${item.nome}</td>
+                            <td><a href="https://wa.me/55${item.whatsapp}" target="_blank" style="color:#007bff; text-decoration:none;">📱 ${item.whatsapp}</a></td>
+                        </tr>
+                    `;
+                });
+            }
+        };
+    </script>
+</body>
+</html>

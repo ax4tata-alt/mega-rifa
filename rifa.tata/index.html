@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rifa Premium - Essencial Oud</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-top">
+            <div class="logo">💎 Rifa Elite</div>
+            <button class="btn-admin-nav" onclick="abrirModalAdmin()">Painel do Administrador</button>
+        </div>
+        <h1>Sorteio Essencial Oud Natura</h1>
+        <p class="subtitle">Garanta sua cota por apenas <span class="badge-price">R$ 5,50</span></p>
+    </header>
+
+    <main class="container">
+        <section class="product-section">
+            <div class="product-card">
+                <div class="img-container">
+                    <img src="1000092660.webp" alt="Perfume Essencial Oud Natura" class="product-img">
+                </div>
+                <div class="product-info">
+                    <span class="tag-status">Disponível</span>
+                    <h3>Essencial Oud Masculino (Deo Parfum)</h3>
+                    <p>Um imponente amadeirado que combina a nobreza do Oud com a cultura brasileira.</p>
+                    <p>Cotas Limitadas: <strong>200 números</strong> 
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-panel">
+            <div class="stat-box container-livre">
+                <span class="stat-num" id="stat-disponiveis">200</span>
+                <span class="stat-label">Disponíveis</span>
+            </div>
+            <div class="stat-box container-reservado">
+                <span class="stat-num" id="stat-reservados">0</span>
+                <span class="stat-label">Reservados</span>
+            </div>
+            <div class="stat-box container-comprado">
+                <span class="stat-num" id="stat-comprados">0</span>
+                <span class="stat-label">Pagos</span>
+            </div>
+        </section>
+
+        <div class="legenda">
+            <div class="legenda-item"><span class="box livre"></span> Disponível</div>
+            <div class="legenda-item"><span class="box selecionado"></span> Selecionado</div>
+            <div class="legenda-item"><span class="box reservado"></span> Reservado</div>
+            <div class="legenda-item"><span class="box comprado"></span> Comprado</div>
+        </div>
+
+        <section class="cotas-grid" id="grid-cotas"></section>
+    </main>
+
+    <div class="action-bar" id="action-bar">
+        <div class="action-info">
+            <span class="count-badge" id="qtd-selecionada">0</span> 
+            <p>número(s) selecionado(s)</p>
+        </div>
+        <button id="btn-abrir-reserva" onclick="abrirModalReser()">Participar do Sorteio</button>
+    </div>
+
+    <div class="modal" id="modal-pagamento">
+        <div class="modal-content">
+            <span class="close-btn" onclick="fecharModal('modal-pagamento')">&times;</span>
+            
+            <div id="passo-cadastro">
+                <h2>Identificação do Comprador</h2>
+                <p class="modal-instruction">Insira seus dados REAIS. Seus números serão reservados automaticamente no sistema assim que prosseguir.</p>
+                <input type="text" id="nome-usuario" placeholder="Seu Nome Completo">
+                <input type="tel" id="tel-usuario" placeholder="Seu WhatsApp com DDD (Apenas números)">
+                <button class="btn-confirmar" onclick="gerarPix()">Reservar e Gerar PIX</button>
+            </div>
+
+            <div id="passo-pix" style="display: none;">
+                <h2>Pagamento PIX Gerado!</h2>
+                <p class="modal-instruction">Seus números estão reservados. Pague em até 10 minutos para validar sua compra definitiva:</p>
+                <div class="qrcode-wrapper">
+                    <img id="qrcode-img" src="" alt="QR Code PIX">
+                </div>
+                <textarea id="copia-cola-text" readonly onclick="copiarTexto()"></textarea>
+                <button class="btn-confirmar btn-copiar" onclick="copiarTexto()">Copiar Código PIX</button>
+                <div class="loading-status">
+                    <div class="spinner"></div>
+                    <p>Aguardando compensação automática do banco...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="modal-admin">
+        <div class="modal-content admin-modal-content">
+            <span class="close-btn" onclick="fecharModal('modal-admin')">&times;</span>
+            
+            <div id="admin-login-screen">
+                <h2>Acesso Restrito</h2>
+                <p class="modal-instruction">Insira a senha mestra definida no arquivo (.env) do servidor.</p>
+                <input type="password" id="admin-pass" placeholder="Senha do Administrador">
+                <button class="btn-confirmar" onclick="autenticarAdmin()">Entrar no Painel</button>
+            </div>
+
+            <div id="admin-panel-screen" style="display: none;">
+                <h2>Painel de Controle</h2>
+                <div class="admin-tabs">
+                    <div class="admin-card">
+                        <h3>Configurações Gerais</h3>
+                        <label>Novo Preço da Cota (R$):</label>
+                        <input type="number" step="0.01" id="alt-preco" placeholder="Ex: 5.50">
+                        <label>Nova Chave PIX:</label>
+                        <input type="text" id="alt-chave" placeholder="Chave do Mercado Pago">
+                        <label>Data do Sorteio:</label>
+                        <input type="date" id="alt-data">
+                        <button class="btn-confirmar" onclick="salvarConfig()">Salvar Alterações</button>
+                    </div>
+                    <div class="admin-card text-center">
+                        <h3>Relatórios</h3>
+                        <button class="btn-confirmar btn-excel" onclick="exportarDados()">⬇️ Baixar Planilha Excel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
